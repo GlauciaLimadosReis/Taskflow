@@ -1,0 +1,23 @@
+ALGORITMO AdicionarTarefa
+ENTRADA: listaTarefas (lista de tarefas), novoTitulo (texto)
+SAIDA: listaTarefas atualizada e mensagem de estado
+
+INICIO
+    ESCREVER "Digite o nome da tarefa:"
+    LER novoTitulo
+
+    // Remove espaços em branco nas extremidades e verifica se está vazio
+    tituloLimpo <- TRIM(novoTitulo)
+
+    SE tituloLimpo = "" ENTAO
+        ESCREVER "Erro: O nome da tarefa não pode estar vazio."
+    SENAO
+        CRIAR tarefa COM:
+            id <- COMPRIMENTO(listaTarefas) + 1
+            titulo <- tituloLimpo
+            concluida <- FALSO
+
+        ADICIONAR tarefa A listaTarefas
+        ESCREVER "Tarefa adicionada com sucesso!"
+    FIMSE
+FIM
