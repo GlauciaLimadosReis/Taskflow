@@ -1,0 +1,39 @@
+ALGORITMO ConcluirTarefa
+ENTRADA: listaTarefas (lista de tarefas), idProcurado (inteiro)
+SAIDA: listaTarefas atualizada e mensagem de estado
+
+INICIO
+    SE COMPRIMENTO(listaTarefas) = 0 ENTAO
+        ESCREVER "Não existem tarefas na lista."
+        RETORNAR
+    FIMSE
+
+    ESCREVER "Tarefas disponíveis:"
+    PARA i <- 0 ATE COMPRIMENTO(listaTarefas) - 1 FAZER
+        SE listaTarefas[i].concluida = VERDADEIRO ENTAO
+            estadoTexto <- "[Concluída]"
+        SENAO
+            estadoTexto <- "[Pendente]"
+        FIMSE
+        ESCREVER listaTarefas[i].id, " - ", listaTarefas[i].titulo, " ", estadoTexto
+    FIMPARA
+
+    ESCREVER "Digite o ID da tarefa que deseja concluir:"
+    LER idProcurado
+
+    encontrada <- FALSO
+    i <- 0
+
+    ENQUANTO i < COMPRIMENTO(listaTarefas) E encontrada = FALSO FAZER
+        SE listaTarefas[i].id = idProcurado ENTAO
+            listaTarefas[i].concluida <- VERDADEIRO
+            encontrada <- VERDADEIRO
+            ESCREVER "Tarefa '", listaTarefas[i].titulo, "' marcada como concluída!"
+        FIMSE
+        i <- i + 1
+    FIMENQUANTO
+
+    SE encontrada = FALSO ENTAO
+        ESCREVER "Tarefa com ID ", idProcurado, " não encontrada."
+    FIMSE
+FIM
